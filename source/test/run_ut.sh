@@ -176,10 +176,14 @@ run_all_gtests() {
         exit 1
     fi
 
+    # start_parodus_test_rdkv writes to these system paths; create the directories first
+    mkdir -p /opt/secure/reboot /opt/www/authService /etc /tmp/Gtest_Report
+
     for bin_file in "${bin_files[@]}"; do
         if [[ -x "$bin_file" ]]; then
+            local report_file="/tmp/Gtest_Report/$(basename "${bin_file%.bin}")_gtest_report.json"
             log "INFO" "Running $(basename "$bin_file")"
-            "$bin_file"
+            "$bin_file" "--gtest_output=json:${report_file}"
             log "INFO" "Completed Test Execution for $(basename "$bin_file")"
         else
             log "ERROR" "$(basename "$bin_file") is not executable, skipping"
