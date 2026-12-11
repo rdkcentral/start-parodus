@@ -26,7 +26,7 @@ AM_CXXFLAGS = -std=c++11
 ACLOCAL_AMFLAGS = -I m4
 AUTOMAKE_OPTIONS = subdir-objects
 
-bin_PROGRAMS = parodusStart_gtest.bin
+bin_PROGRAMS = parodusStart_gtest.bin startParodus_rdkv.bin
 
 parodusStart_gtest_bin_CPPFLAGS = -I$(PKG_CONFIG_SYSROOT_DIR)$(includedir)/gtest \
                                   -I${top_srcdir}/gtest/include \
@@ -59,7 +59,23 @@ parodusStart_gtest_bin_LDADD = $(HOME)/usr/local/lib/libmock_safec_lib.la \
                                $(HOME)/usr/local/lib/libmock_cm_hal.la \
                                $(HOME)/usr/local/lib/libmock_utopia.la
 
+# RDK-V implementation tests, built separately from the RDK-B binary above
+startParodus_rdkv_bin_CPPFLAGS = -I$(PKG_CONFIG_SYSROOT_DIR)$(includedir)/gtest \
+                          -I${top_srcdir}/gtest/include \
+                          -I${top_srcdir}/source \
+                          -I${top_srcdir}/source/parodusStart \
+                          -I${top_srcdir}/source/parodusStart/rdkv \
+                          -I${top_srcdir}/source/include \
+                          -I$(srcdir)/mocks
+
+startParodus_rdkv_bin_SOURCES = gtest_main.cpp \
+                         rdkvImpTest.cpp \
+                         $(top_srcdir)/source/parodusStart/rdkv/rdkv_imp.c
+
+startParodus_rdkv_bin_LDFLAGS = -lgtest -lgmock -lgcov -lpthread -lcjson
+
 # Adding Code Coverage Flags
 AM_CFLAGS += -fprofile-arcs -ftest-coverage
 AM_CXXFLAGS += -fprofile-arcs -ftest-coverage
 parodusStart_gtest_bin_LDFLAGS += --coverage
+startParodus_rdkv_bin_LDFLAGS += --coverage

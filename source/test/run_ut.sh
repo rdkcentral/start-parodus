@@ -176,6 +176,9 @@ run_all_gtests() {
         exit 1
     fi
 
+    # rdkvImpTest writes to these system paths; create the directories first
+    mkdir -p /opt/secure/reboot /opt/www/authService /etc
+
     for bin_file in "${bin_files[@]}"; do
         if [[ -x "$bin_file" ]]; then
             log "INFO" "Running $(basename "$bin_file")"
